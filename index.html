@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarot Master - Mistik Tarot Rehberi</title>
+  <!-- Google Fonts: Cinzel (mystical serif) and Montserrat (modern sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for modern aesthetic -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // GLOBAL ERROR TRACKER
+    window.onerror = function(message, source, lineno, colno, error) {
+      alert("KRİTİK HATA! Lütfen bu mesajı kopyalayıp bana atın:\n\n" + message + "\nSatır: " + lineno + "\nDosya: " + source);
+      return false;
+    };
+    window.addEventListener('unhandledrejection', function(event) {
+      alert("GİZLİ HATA (Promise)! Lütfen bana bildirin:\n\n" + event.reason);
+    });
+  </script>
+</head>
+<body>
+
+  <!-- Kozmik Yıldızlı Hareketli Arka Plan -->
+  <canvas id="stars-canvas"></canvas>
+  <div class="nebula-bg"></div>
+
+  <!-- UYGULAMA PANELİ -->
+  <div class="app-container">
+    
+    <!-- Pencere Kontrol Çubuğu (Gerektiğinde Çerçevesiz Pencere İçin Kullanılabilir) -->
+    <header class="app-header">
+      <div class="header-logo">
+        <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+        <span>Tarot Master</span>
+      </div>
+      <nav class="header-nav">
+        <button id="nav-home" class="nav-btn active"><i class="fa-solid fa-house"></i> Ana Sayfa</button>
+        <button id="nav-astrology" class="nav-btn"><i class="fa-solid fa-star-and-crescent"></i> Astroloji</button>
+        <button id="nav-dream" class="nav-btn"><i class="fa-solid fa-cloud-moon"></i> Rüya Yorumu</button>
+        <button id="nav-library" class="nav-btn"><i class="fa-solid fa-book-open"></i> Kart Kütüphanesi</button>
+        <button id="nav-history" class="nav-btn"><i class="fa-solid fa-user-astronaut"></i> Profil</button>
+      </nav>
+    </header>
+
+    <!-- GİRİŞ / LOGIN EKRANI -->
+    <section id="login-screen" class="screen-container active">
+      <div class="login-container">
+        <div class="mystic-orb-container" style="width: 100px; height: 100px; margin: 0 auto 20px;">
+          <div class="mystic-orb"></div>
+          <div class="mystic-orb-inner"></div>
+        </div>
+        <h1 class="mystic-title" style="font-size: 36px; margin-bottom: 10px;">TAROT MASTER</h1>
+        <p class="mystic-subtitle" style="margin-bottom: 40px;">Ruhsal Rehberliğe Giriş Yapın</p>
+        
+        <div class="login-box">
+          <button id="btn-login-google" class="btn btn-primary btn-large login-btn">
+            <i class="fa-brands fa-google"></i> Google ile Giriş Yap
+          </button>
+          <button id="btn-login-guest" class="btn btn-outline login-btn" style="margin-top: 15px;">
+            <i class="fa-solid fa-user-astronaut"></i> Misafir Olarak Devam Et
+          </button>
+        </div>
+        
+        <p class="login-footer-text">Giriş yaparak mistik yolculuğunuzu kayıt altına alabilirsiniz.</p>
+      </div>
+    </section>
+
+    <!-- ANA MENÜ / SİHİRBAZ EKRANI -->
+    <main id="welcome-screen" class="screen-container">
+      <div class="hero-section">
+        <div class="mystic-orb-container">
+          <div class="mystic-orb"></div>
+          <div class="mystic-orb-inner"></div>
+        </div>
+        <h1 class="mystic-title">TAROT MASTER</h1>
+        <p class="mystic-subtitle">Evrenin Enerjisi ve Bilinçaltının Sırları Kartlarda Gizli</p>
+      </div>
+
+      <!-- SİHİRBAZ YAPISI -->
+      <div class="wizard-container" id="wizard-container">
+        
+        <!-- Adım 1: Tema Seçimi -->
+        <div class="wizard-step active" id="step-theme">
+          <h3 class="wizard-step-title"><i class="fa-solid fa-wand-magic-sparkles"></i> 1. Odaklanmak İstediğiniz Temayı Seçin</h3>
+          <p class="wizard-step-desc">Sezgilerinizin sizi yönlendirdiği yaşam alanını seçin:</p>
+          <div class="theme-grid">
+            <div class="theme-card" data-theme="love">
+              <div class="theme-card-icon"><i class="fa-solid fa-heart"></i></div>
+              <h4>Aşk & İlişkiler</h4>
+              <p>Duygular, uyum, flörtler ve gelecek.</p>
+            </div>
+            <div class="theme-card" data-theme="career">
+              <div class="theme-card-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <h4>Kariyer & İş</h4>
+              <p>Hedefler, iş yeri huzuru ve yükselme.</p>
+            </div>
+            <div class="theme-card" data-theme="finance">
+              <div class="theme-card-icon"><i class="fa-solid fa-coins"></i></div>
+              <h4>Finans & Para</h4>
+              <p>Maddi gidişat, yatırımlar ve bereket.</p>
+            </div>
+            <div class="theme-card" data-theme="growth">
+              <div class="theme-card-icon"><i class="fa-solid fa-brain"></i></div>
+              <h4>Kişisel Gelişim</h4>
+              <p>Blokajlar, ruhsal dersler ve tavsiyeler.</p>
+            </div>
+            <div class="theme-card" data-theme="decisions">
+              <div class="theme-card-icon"><i class="fa-solid fa-shuffle"></i></div>
+              <h4>Karar & Seçimler</h4>
+              <p>Yol ayrımları ve iki seçenekli kararlar.</p>
+            </div>
+            <div class="theme-card" data-theme="social">
+              <div class="theme-card-icon"><i class="fa-solid fa-people-group"></i></div>
+              <h4>Aile & Sosyal</h4>
+              <p>Aile içi uyum ve arkadaşlık bağları.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adım 2: Soru Seçimi -->
+        <div class="wizard-step" id="step-question">
+          <h3 class="wizard-step-title"><i class="fa-solid fa-circle-question"></i> 2. Odak Sorunuzu Belirleyin</h3>
+          <p class="wizard-step-desc">Kartlara yöneltmek istediğiniz temel niyeti seçin:</p>
+          <div class="question-list" id="wizard-question-list">
+            <!-- JavaScript ile dinamik olarak doldurulacaktır -->
+          </div>
+          <!-- VIP ÖZEL SORU ALANI -->
+          <div class="vip-custom-question" style="margin-top: 15px; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.3); border-radius: 10px; padding: 15px;">
+            <label style="color:var(--gold); font-size:14px; display:block; margin-bottom:8px;"><i class="fa-solid fa-crown"></i> Kendi Sorunuzu Fısıldayın (VIP)</label>
+            <textarea id="custom-question" placeholder="Örn: Eski eşimle tekrar barışacak mıyız?" style="width: 100%; height: 60px; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: var(--text-light); border-radius: 8px; padding: 10px; font-family: var(--font-sans); outline: none; resize: none;"></textarea>
+          </div>
+          <div class="wizard-nav">
+            <button id="btn-prev-to-theme" class="btn btn-outline"><i class="fa-solid fa-chevron-left"></i> Geri Git</button>
+          </div>
+        </div>
+
+        <!-- Adım 3: Kart Sayısı Seçimi -->
+        <div class="wizard-step" id="step-level">
+          <h3 class="wizard-step-title"><i class="fa-solid fa-layer-group"></i> 3. Detay Derecesi (Kart Sayısı) Seçin</h3>
+          <p class="wizard-step-desc">Kart sayısına göre açılımın derinliğini belirleyin:</p>
+          <div class="level-grid">
+            <div class="level-card" data-cards="3">
+              <div class="level-card-badge">3 KART</div>
+              <h4>Durum Özeti</h4>
+              <p>Temel durum değerlendirmesi ve zaman akışı.</p>
+            </div>
+            <div class="level-card" data-cards="5">
+              <div class="level-card-badge">5 KART</div>
+              <h4>Haç Açılımı</h4>
+              <p>Sebep-sonuç ilişkileri ve eylem tavsiyesi.</p>
+            </div>
+            <div class="level-card" data-cards="7">
+              <div class="level-card-badge">7 KART</div>
+              <h4>At Nalı Açılımı</h4>
+              <p>Dış etkenler, engeller ve yol haritası.</p>
+            </div>
+            <div class="level-card" data-cards="11">
+              <div class="level-card-badge">11 KART</div>
+              <h4>Kelt Haçı</h4>
+              <p>Zihinsel, duygusal ve ruhsal tüm boyutlar.</p>
+            </div>
+          </div>
+          <div class="wizard-nav">
+            <button id="btn-prev-to-question" class="btn btn-outline"><i class="fa-solid fa-chevron-left"></i> Geri Git</button>
+            <button id="btn-start-reading" class="btn btn-primary" style="display: none;">Açılımı Başlat <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- OKUMA / SEÇİM EKRANI -->
+    <section id="reading-screen" class="screen-container">
+      <div class="reading-header">
+        <button id="btn-back-to-home" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Vazgeç</button>
+        <div class="reading-meta-info" style="text-align: center;">
+          <h2 id="reading-title" class="screen-title" style="margin-bottom: 2px;">Tarot Açılımı</h2>
+          <span id="reading-subtitle" class="reading-subtitle" style="font-size: 12px; color: var(--gold); font-style: italic;">Soru</span>
+        </div>
+        <div id="shuffle-area-controls" style="display: flex; align-items: center; gap: 15px;">
+          <label class="check-reversed-label" style="font-size: 13px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="check-allow-reversed" checked style="accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer;"> Ters Kart
+          </label>
+          <select id="select-persona" style="background: rgba(0,0,0,0.6); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 8px; font-family: var(--font-sans); outline: none;">
+            <option value="standard">👤 Standart Kahin</option>
+            <option value="shaman">🦉 Bilge Şaman (VIP)</option>
+            <option value="love_goddess">💖 Aşk Tanrıçası (VIP)</option>
+            <option value="dark_mage">💀 Karanlık Büyücü (VIP)</option>
+          </select>
+          <button id="btn-shuffle" class="btn btn-gold"><i class="fa-solid fa-shuffle"></i> Karıştır</button>
+          <button id="btn-auto-draw" class="btn btn-gold" style="display: none;"><i class="fa-solid fa-wand-magic-sparkles"></i> Otomatik Seç</button>
+        </div>
+      </div>
+
+      <div class="reading-instructions">
+        <p id="instruction-text">Zihninizi boşaltın, sorunuza odaklanın ve "Kartları Karıştır" butonuna basın.</p>
+      </div>
+
+      <!-- Kart Yuvaları (Açılıma Göre Değişir) -->
+      <div class="slots-container" id="slots-container">
+        <!-- JavaScript ile dinamik olarak doldurulacaktır -->
+      </div>
+
+      <!-- Karıştırma ve Seçim Alanı -->
+      <div class="deck-area">
+        <div class="deck-arc" id="deck-arc">
+          <!-- JavaScript ile 78 kart buraya yelpaze şeklinde dizilecek -->
+        </div>
+      </div>
+      
+      <!-- Sonuç Okuma Butonu -->
+      <div class="reading-footer" id="reading-footer" style="display: none;">
+        <button id="btn-reveal-all" class="btn btn-primary btn-large"><i class="fa-solid fa-eye"></i> Kartları Aç ve Yorumla</button>
+      </div>
+    </section>
+
+    <!-- ASTROLOJİ EKRANI -->
+    <section id="astrology-screen" class="screen-container">
+      <div class="screen-header">
+        <h2>Yıldızların Fısıltısı</h2>
+        <p>Burcunuzu seçin ve yıldızların size olan günlük, haftalık ve aylık mesajlarını keşfedin.</p>
+      </div>
+      
+      <!-- Burç Seçim Izgarası -->
+      <div class="zodiac-grid" id="zodiac-grid">
+        <button class="zodiac-card" data-sign="aries">
+          <i class="fa-solid fa-fire"></i>
+          <span>Koç</span>
+          <small>21 Mar - 19 Nis</small>
+        </button>
+        <button class="zodiac-card" data-sign="taurus">
+          <i class="fa-solid fa-leaf"></i>
+          <span>Boğa</span>
+          <small>20 Nis - 20 May</small>
+        </button>
+        <button class="zodiac-card" data-sign="gemini">
+          <i class="fa-solid fa-wind"></i>
+          <span>İkizler</span>
+          <small>21 May - 20 Haz</small>
+        </button>
+        <button class="zodiac-card" data-sign="cancer">
+          <i class="fa-solid fa-water"></i>
+          <span>Yengeç</span>
+          <small>21 Haz - 22 Tem</small>
+        </button>
+        <button class="zodiac-card" data-sign="leo">
+          <i class="fa-solid fa-sun"></i>
+          <span>Aslan</span>
+          <small>23 Tem - 22 Ağu</small>
+        </button>
+        <button class="zodiac-card" data-sign="virgo">
+          <i class="fa-solid fa-seedling"></i>
+          <span>Başak</span>
+          <small>23 Ağu - 22 Eyl</small>
+        </button>
+        <button class="zodiac-card" data-sign="libra">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>Terazi</span>
+          <small>23 Eyl - 22 Eki</small>
+        </button>
+        <button class="zodiac-card" data-sign="scorpio">
+          <i class="fa-solid fa-droplet"></i>
+          <span>Akrep</span>
+          <small>23 Eki - 21 Kas</small>
+        </button>
+        <button class="zodiac-card" data-sign="sagittarius">
+          <i class="fa-solid fa-bullseye"></i>
+          <span>Yay</span>
+          <small>22 Kas - 21 Ara</small>
+        </button>
+        <button class="zodiac-card" data-sign="capricorn">
+          <i class="fa-solid fa-mountain"></i>
+          <span>Oğlak</span>
+          <small>22 Ara - 19 Oca</small>
+        </button>
+        <button class="zodiac-card" data-sign="aquarius">
+          <i class="fa-solid fa-water"></i>
+          <span>Kova</span>
+          <small>20 Oca - 18 Şub</small>
+        </button>
+        <button class="zodiac-card" data-sign="pisces">
+          <i class="fa-solid fa-fish"></i>
+          <span>Balık</span>
+          <small>19 Şub - 20 Mar</small>
+        </button>
+      </div>
+
+      <!-- Akordiyon Yorum Alanı (Başlangıçta Gizli) -->
+      <div id="astrology-result-area" class="astrology-result-area" style="display: none; margin-top: 30px;">
+        <h3 id="selected-zodiac-title" style="text-align: center; color: var(--gold); margin-bottom: 20px; font-family: var(--font-serif); font-size: 24px;"></h3>
+        
+        <div class="accordion">
+          <div class="accordion-item active">
+            <button class="accordion-header"><i class="fa-solid fa-sun"></i> Günlük Yorum <i class="fa-solid fa-chevron-down toggle-icon"></i></button>
+            <div class="accordion-content" style="display: block;">
+              <p id="astro-daily-content">Yıldızların bugünkü mesajı yükleniyor...</p>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <button class="accordion-header"><i class="fa-solid fa-calendar-week"></i> Haftalık Yorum <i class="fa-solid fa-chevron-down toggle-icon"></i></button>
+            <div class="accordion-content">
+              <p id="astro-weekly-content">Yıldızların bu haftaki mesajı yükleniyor...</p>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <button class="accordion-header"><i class="fa-solid fa-moon"></i> Aylık Yorum <i class="fa-solid fa-chevron-down toggle-icon"></i></button>
+            <div class="accordion-content">
+              <p id="astro-monthly-content">Yıldızların bu aydaki mesajı yükleniyor...</p>
+            </div>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+          <button id="btn-astro-back" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Burç Seçimine Dön</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RÜYA YORUMU EKRANI -->
+    <section id="dream-screen" class="screen-container">
+      <div class="screen-header">
+        <h2>Rüya Tabiri & Sembolizm</h2>
+        <p>Bilinçaltınızın size gönderdiği mesajları çözümleyin.</p>
+      </div>
+      
+      <div class="dream-input-area" id="dream-input-area" style="max-width: 800px; margin: 0 auto; width: 100%;">
+        <p style="margin-bottom: 15px; color: var(--text-light); text-align: center; font-size: 15px;">Rüyanızı olabildiğince detaylı anlatın. Gördüğünüz renkler, hissettiğiniz duygular ve öne çıkan semboller yorumun derinliğini artıracaktır.</p>
+        <textarea id="dream-textarea" placeholder="Dün gece rüyamda..." style="width: 100%; height: 200px; padding: 20px; border-radius: 12px; background: rgba(0,0,0,0.3); border: 1px solid var(--gold); color: var(--text-main); font-family: var(--font-sans); font-size: 16px; resize: vertical; margin-bottom: 20px; outline: none; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);"></textarea>
+        <div style="text-align: center;">
+          <button id="btn-interpret-dream" class="btn btn-primary btn-glow" style="font-size: 18px; padding: 15px 40px;"><i class="fa-solid fa-moon"></i> Rüyamı Yorumla</button>
+        </div>
+      </div>
+
+      <div id="dream-result-area" style="display: none; max-width: 800px; margin: 40px auto 0 auto; background: var(--panel-bg); border: 1px solid var(--panel-border); padding: 30px; border-radius: 16px; backdrop-filter: blur(12px);">
+        <h3 style="color: var(--gold); margin-bottom: 20px; font-family: var(--font-serif); font-size: 24px; text-align: center;"><i class="fa-solid fa-wand-magic-sparkles"></i> Mistik Rüya Analiziniz</h3>
+        <div id="dream-interpretation-content" style="color: var(--text-light); line-height: 1.8; font-size: 16px;">
+          Yıldızlar ve semboller analiz ediliyor...
+        </div>
+        <div style="text-align: center; margin-top: 30px;">
+          <button id="btn-dream-back" class="btn btn-outline"><i class="fa-solid fa-rotate-left"></i> Yeni Rüya Yorumla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KART KÜTÜPHANESİ EKRANI -->
+    <section id="library-screen" class="screen-container">
+      <div class="screen-header">
+        <h2>Tarot Kart Kütüphanesi</h2>
+        <p>78 kartın tamamının derin anlamlarını, sembollerini ve tavsiyelerini inceleyin.</p>
+        
+        <div class="search-filter-bar">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="library-search" placeholder="Kart adı veya anahtar kelime ara...">
+          </div>
+          
+          <div class="filter-buttons">
+            <button class="btn btn-filter active" data-filter="all">Tümü</button>
+            <button class="btn btn-filter" data-filter="major">Major Arcana</button>
+            <button class="btn btn-filter" data-filter="cups">Kupalar</button>
+            <button class="btn btn-filter" data-filter="wands">Değnekler</button>
+            <button class="btn btn-filter" data-filter="swords">Kılıçlar</button>
+            <button class="btn btn-filter" data-filter="pentacles">Tılsımlar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="library-grid" id="library-grid">
+        <!-- JavaScript ile 78 kart yüklenecektir -->
+      </div>
+    </section>
+
+    <!-- PROFIL VE GEÇMİŞ EKRANI -->
+    <section id="history-screen" class="screen-container">
+      <div class="screen-header">
+        <h2>Kozmik Profiliniz</h2>
+        <p>Astrolojik kimliğiniz ve geçmiş mistik yolculuklarınız.</p>
+      </div>
+
+      <!-- PROFIL KARTI -->
+      <div class="profile-card" style="max-width: 800px; margin: 0 auto 30px auto; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 30px; backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <label style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 5px;">Kullanıcı Adı</label>
+            <input type="text" id="profile-username" class="theme-select" style="width: 100%; border-radius: 8px;" placeholder="Mistik İsim...">
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 5px;">E-Posta (Google)</label>
+            <input type="email" id="profile-email" class="theme-select" style="width: 100%; border-radius: 8px; opacity: 0.7; cursor: not-allowed;" readonly placeholder="user@gmail.com">
+          </div>
+        </div>
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <label style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 5px;">Ad Soyad</label>
+            <input type="text" id="profile-fullname" class="theme-select" style="width: 100%; border-radius: 8px;" placeholder="Adınız Soyadınız...">
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 5px;">Doğum Tarihi</label>
+            <input type="date" id="profile-dob" class="theme-select" style="width: 100%; border-radius: 8px;">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px dashed var(--gold); justify-content: center; align-items: center; text-align: center;">
+          <div style="flex: 1;">
+            <i class="fa-solid fa-star-and-crescent" style="color: var(--gold); font-size: 24px; margin-bottom: 10px;"></i>
+            <div style="color: var(--text-muted); font-size: 12px;">Burcunuz</div>
+            <div id="profile-zodiac" style="color: var(--text-main); font-family: var(--font-serif); font-size: 18px; font-weight: bold;">-</div>
+          </div>
+          <div style="width: 1px; height: 40px; background: rgba(212,175,55,0.3);"></div>
+          <div style="flex: 1;">
+            <i class="fa-solid fa-hourglass-half" style="color: var(--gold); font-size: 24px; margin-bottom: 10px;"></i>
+            <div style="color: var(--text-muted); font-size: 12px;">Yaşınız</div>
+            <div id="profile-age" style="color: var(--text-main); font-family: var(--font-serif); font-size: 18px; font-weight: bold;">-</div>
+          </div>
+        </div>
+
+        <div style="text-align: right;">
+          <button id="btn-save-profile" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Profili Kaydet</button>
+        </div>
+      </div>
+
+      <div class="screen-header" style="margin-top: 40px;">
+        <h3><i class="fa-solid fa-scroll" style="color: var(--gold);"></i> Yorumlarım & Geçmiş</h3>
+        <p>Tamamlanan ve sonucu beklenen Tarot açılımlarınız ile Rüya tabirleriniz burada arşivlenir.</p>
+        <button id="btn-clear-history" class="btn btn-danger" style="margin-top: 15px;"><i class="fa-solid fa-trash-can"></i> Tüm Geçmişi Temizle</button>
+      </div>
+
+      <div class="history-accordion accordion" id="history-accordion" style="max-width: 800px; margin: 0 auto 50px auto;">
+        
+        <!-- TAROT AKORDİYONU -->
+        <div class="accordion-item active">
+          <button class="accordion-header"><i class="fa-solid fa-layer-group"></i> Tarot Fallarım <i class="fa-solid fa-chevron-down toggle-icon"></i></button>
+          <div class="accordion-content" style="display: block; padding: 20px;">
+            <div class="history-list" id="history-list-tarot">
+              <div class="empty-history">
+                <i class="fa-solid fa-box-open empty-icon"></i>
+                <p>Henüz kayıtlı bir tarot falınız bulunmuyor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RÜYA AKORDİYONU -->
+        <div class="accordion-item">
+          <button class="accordion-header"><i class="fa-solid fa-cloud-moon"></i> Rüya Tabirlerim <i class="fa-solid fa-chevron-down toggle-icon"></i></button>
+          <div class="accordion-content" style="padding: 20px;">
+            <div class="history-list" id="history-list-dream">
+              <div class="empty-history">
+                <i class="fa-solid fa-moon empty-icon"></i>
+                <p>Henüz yorumlanmış bir rüyanız bulunmuyor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- DETAYLI KART YORUM MODALI (GLASSMORPHISM PANEL) -->
+    <div class="modal-overlay" id="detail-modal">
+      <div class="modal-content">
+        <button class="modal-close-btn" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+        
+        <div class="modal-body">
+          <!-- Sol Kısım: Kart Görseli -->
+          <div class="modal-card-view">
+            <div class="modal-card-wrapper" id="modal-card-img-wrapper">
+              <img src="assets/cards/0.jpg" alt="Tarot Kartı" id="modal-card-img">
+            </div>
+            <h3 id="modal-card-name" class="modal-card-title">Mecnun / Deli</h3>
+            <span id="modal-card-orientation" class="modal-card-badge">Tarot Kartı</span>
+            <div id="modal-card-astrology" class="modal-card-astrology" style="margin-top: 12px; font-size: 13px; color: var(--gold); display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: var(--font-serif);">
+              <!-- Astrolojik sembol ve element buraya yazılacak -->
+            </div>
+          </div>
+
+          <!-- Sağ Kısım: Detaylı Yorumlar -->
+          <div class="modal-text-view">
+            <div class="modal-keywords-container" id="modal-keywords">
+              <!-- Anahtar kelimeler buraya eklenecek -->
+            </div>
+
+            <!-- Tab Navigasyonu -->
+            <div class="modal-tabs">
+              <button class="tab-btn active" data-tab="tab-general">Genel Anlam</button>
+              <button class="tab-btn" data-tab="tab-love">Aşk & İlişkiler</button>
+              <button class="tab-btn" data-tab="tab-career">Kariyer & Maddiyat</button>
+            </div>
+
+            <!-- Tab İçerikleri -->
+            <div class="tab-content active" id="tab-general">
+              <p id="text-general">Genel yorum yükleniyor...</p>
+            </div>
+            <div class="tab-content" id="tab-love">
+              <p id="text-love">Aşk yorumu yükleniyor...</p>
+            </div>
+            <div class="tab-content" id="tab-career">
+              <p id="text-career">Kariyer yorumu yükleniyor...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAL YORUMU (LLM SONUCU) MODALI -->
+    <div class="modal-overlay" id="reading-result-modal">
+      <div class="modal-content" style="max-width: 800px; max-height: 85vh; overflow-y: auto;">
+        <button class="modal-close-btn" id="btn-close-result-modal"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-body" style="flex-direction: column;">
+          <h2 class="mystic-title" style="font-size: 32px; text-align: center; margin-bottom: 20px;">Evrenin Mesajı</h2>
+          
+          <div id="loading-spinner" style="display: none; text-align: center; padding: 40px;">
+            <div class="mystic-orb-container" style="width: 80px; height: 80px; margin: 0 auto 20px;">
+              <div class="mystic-orb"></div>
+              <div class="mystic-orb-inner"></div>
+            </div>
+            <p style="color: var(--gold); font-family: var(--font-serif); font-size: 18px;">Yıldızlar hizalanıyor, kartların enerjisi okunuyor...</p>
+            <p style="color: var(--text-muted); font-size: 13px; margin-top: 10px;">(Evrenin mesajını almak <b>45 - 60 saniye</b> sürebilir, lütfen bekleyin)</p>
+          </div>
+
+          <div id="llm-reading-content" style="color: var(--text-light); line-height: 1.8; font-size: 15px;">
+            <!-- LLM HTML çıktısı buraya basılacak -->
+          </div>
+          
+          <div style="text-align: center; margin-top: 30px;">
+            <button id="btn-save-reading" class="btn btn-primary"><i class="fa-solid fa-bookmark"></i> Okumayı Günlüğe Kaydet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /app-container -->
+  <script src="renderer.js?v=10"></script>
+</body>
+</html>
